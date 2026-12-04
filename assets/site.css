@@ -261,3 +261,16 @@ figcaption p { margin: 0; }
           mask-image: radial-gradient(circle var(--r, 22vmax) at var(--mx, -50%) var(--my, 50%), #000 0%, rgba(0,0,0,.85) 35%, transparent 70%); }
 .txt.spot > .lit a { color: #ffd9ec; text-decoration-color: #ff8fc7; }
 @media (max-width: 767px) { .txt.spot > .lit { --r: 34vmax; } }
+
+/* ---- Phone grid: one left and right edge for everything (the page padding), so blocks line up with the header ---- */
+@media (max-width: 767px) {
+  /* A single project page: its text sat hard against the screen edge. */
+  .wrap > .post { width: auto; margin-left: var(--pad); margin-right: var(--pad); }
+  /* Cards (Notes & Notions): let the words use the card's width instead of a narrow strip down the middle. */
+  .cards .li-title, .cards .li-body, .cards .li-btn { max-width: none !important; }   /* the width limit is set on each card itself */
+  /* Inset sections: no second side margin on a phone, where the inset is invisible and only narrows the column. */
+  .sec.bg-inset { padding-left: 0; padding-right: 0; }
+}
+
+/* ---- Wide screens: a gutter after text that has a neighbour on its right, so columns of words never touch ---- */
+@media (min-width: 768px) { .fb.gr > .txt { padding-right: clamp(14px, 1.8vw, 36px); } }
