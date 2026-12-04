@@ -248,3 +248,16 @@ figcaption p { margin: 0; }
 .contact .btn { justify-self: start; background: var(--fg); color: var(--bg); cursor: pointer; }
 .contact .btn:hover { opacity: .85; }
 .contact .form-note { margin: 0; min-height: 1.5em; }
+
+/* ---- Home headline spotlight (switched on by site.js; without it the headline is plain white as before) ----
+   The sentence becomes a faint outline and a soft light, following the pointer, fills in the words it passes over. */
+.txt.spot { position: relative; }
+.txt.spot > h1:not(.lit) { color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.3); }
+.txt.spot > h1:not(.lit) a { color: transparent; text-decoration-color: rgba(255,255,255,.3); }
+.txt.spot > h1:not(.lit) a:focus-visible { outline: 2px solid #fff; outline-offset: .12em; }
+.txt.spot > .lit { position: absolute; margin: 0; pointer-events: none; color: #fff;
+  text-shadow: 0 0 .5em rgba(255,143,199,.55), 0 0 1.2em rgba(157,180,255,.35);
+  -webkit-mask-image: radial-gradient(circle var(--r, 22vmax) at var(--mx, -50%) var(--my, 50%), #000 0%, rgba(0,0,0,.85) 35%, transparent 70%);
+          mask-image: radial-gradient(circle var(--r, 22vmax) at var(--mx, -50%) var(--my, 50%), #000 0%, rgba(0,0,0,.85) 35%, transparent 70%); }
+.txt.spot > .lit a { color: #ffd9ec; text-decoration-color: #ff8fc7; }
+@media (max-width: 767px) { .txt.spot > .lit { --r: 34vmax; } }
