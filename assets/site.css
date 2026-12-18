@@ -108,7 +108,7 @@ main > .sec:first-child { padding-top: var(--hh); }
   .sec.bg-inset .fe { --cw: min(var(--max), calc(100vw - var(--pad) * 4)); }
 }
 .im { position: relative; flex: 1; min-height: 0; display: block; }
-.im img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.im img, .im video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .im.fit img { object-fit: contain; }
 .im.circle img { clip-path: circle(closest-side); }
 .fb .vid { width: 100%; }
